@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="四年級上學期中文閱讀教材，七篇課文的廣東話逐句跟讀，附多音字粵拼與詞語表。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>小四課文粵讀</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+HK:wght@400;500;700&family=Noto+Serif+HK:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#FAFBF7; --surface:#FFFFFF; --surface-2:#F3F6F1;
+  --ink:#1B2521; --ink-soft:#5D6B63; --ink-faint:#8A968F;
+  --rule:#DDE5DC; --grid:#BFD4C2;
+  --accent:#1F6B4A; --accent-soft:#E7F1EA;
+  --mark:#C4432A; --mark-wash:#FBEBE5; --mark-rule:#E8B9AC; --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(27,37,33,.05), 0 8px 24px -16px rgba(27,37,33,.28);
+  --read:1.45rem; --lh:2.15;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#121815; --surface:#1A211D; --surface-2:#212A25;
+    --ink:#E7EEE8; --ink-soft:#94A49B; --ink-faint:#6E7D75;
+    --rule:#2A342E; --grid:#33473B;
+    --accent:#63C795; --accent-soft:#1E2C25;
+    --mark:#FF8A6A; --mark-wash:#33211C; --mark-rule:#6B3A2C; --on-accent:#0E1512;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121815; --surface:#1A211D; --surface-2:#212A25;
+  --ink:#E7EEE8; --ink-soft:#94A49B; --ink-faint:#6E7D75;
+  --rule:#2A342E; --grid:#33473B;
+  --accent:#63C795; --accent-soft:#1E2C25;
+  --mark:#FF8A6A; --mark-wash:#33211C; --mark-rule:#6B3A2C; --on-accent:#0E1512;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:15px; -webkit-text-size-adjust:100%;
+}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1400px;margin:0 auto;padding:20px 22px 64px}
+.masthead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:2px solid var(--grid);margin-bottom:22px}
+.masthead h1{font-family:"Noto Serif HK",serif;font-weight:600;font-size:1.5rem;
+  margin:0;letter-spacing:.04em}
+.masthead p{margin:0;color:var(--ink-soft);font-size:.82rem;letter-spacing:.02em}
+.masthead .sp{flex:1}
+.ghost{background:none;border:1px solid var(--rule);color:var(--ink-soft);
+  border-radius:999px;padding:5px 13px;font-size:.76rem;cursor:pointer}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.cols{display:grid;gap:26px;grid-template-columns:1fr}
+@media (min-width:940px){.cols{grid-template-columns:196px minmax(0,1fr)}}
+@media (min-width:1240px){.cols{grid-template-columns:196px minmax(0,1fr) 292px}}
+
+/* ---------- lesson rail ---------- */
+.rail h2,.side h2{font-size:.7rem;letter-spacing:.22em;color:var(--ink-faint);
+  margin:0 0 10px;font-weight:700}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rail button{display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:baseline;
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:9px 10px;border-radius:7px;border-left:3px solid transparent;line-height:1.35}
+.rail button:hover{background:var(--surface-2)}
+.rail button .n{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-faint)}
+.rail button .t{font-family:"Noto Serif HK",serif;font-size:.98rem}
+.rail button .g{grid-column:2;font-size:.68rem;color:var(--ink-faint);letter-spacing:.1em}
+.rail button[aria-current="true"]{background:var(--accent-soft);border-left-color:var(--accent)}
+.rail button[aria-current="true"] .n,.rail button[aria-current="true"] .g{color:var(--accent)}
+.rail button[aria-current="true"] .t{font-weight:600}
+@media (max-width:939px){
+  .rail ol{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .rail button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;
+    grid-template-columns:auto auto;border-radius:7px 7px 0 0}
+  .rail button .g{display:none}
+  .rail button[aria-current="true"]{border-left:0;border-bottom-color:var(--accent)}
+}
+
+/* ---------- controls ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);
+  padding:10px 0 12px;margin-bottom:4px;border-bottom:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:9px;background:var(--accent);
+  color:var(--on-accent);border:0;border-radius:999px;padding:10px 20px 10px 16px;
+  font-weight:500;font-size:.9rem;cursor:pointer;box-shadow:var(--shadow)}
+.play:hover{filter:brightness(1.08)}
+.play:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.play .ico{width:15px;height:15px;display:block;fill:currentColor}
+.step{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  width:38px;height:38px;cursor:pointer;color:var(--ink-soft);font-size:1rem}
+.step:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.ctl{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:8px;padding:6px 11px}
+.ctl label{font-size:.72rem;color:var(--ink-faint);letter-spacing:.08em;white-space:nowrap}
+.ctl select{background:none;border:0;font-size:.8rem;max-width:150px;cursor:pointer}
+.ctl input[type=range]{width:84px;accent-color:var(--accent)}
+.ctl .val{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--ink-soft);
+  min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+.toggle{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:.8rem}
+.toggle input{accent-color:var(--accent);margin:0}
+.toggle[data-on="1"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sizes{display:inline-flex;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.sizes button{background:none;border:0;padding:8px 11px;cursor:pointer;color:var(--ink-soft);
+  font-family:"Noto Serif HK",serif;border-right:1px solid var(--rule)}
+.sizes button:last-child{border-right:0}
+.sizes button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.count{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.78rem;
+  color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- notice ---------- */
+.notice{background:var(--surface);border:1px solid var(--mark-rule);border-left:3px solid var(--mark);
+  border-radius:8px;padding:13px 16px;margin:14px 0 0;font-size:.84rem;line-height:1.7}
+.notice b{color:var(--mark)}
+.notice summary{cursor:pointer;color:var(--accent);margin-top:6px;font-size:.8rem}
+.notice ul{margin:8px 0 0;padding-left:1.1em;color:var(--ink-soft)}
+.notice li{margin:4px 0}
+
+/* ---------- reading ---------- */
+.sheet{background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  box-shadow:var(--shadow);margin-top:16px;overflow:hidden}
+.prog{height:3px;background:var(--surface-2)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.sheet-in{padding:34px 40px 38px;border-left:2px solid var(--grid);margin-left:26px}
+@media (max-width:640px){.sheet-in{padding:24px 20px 28px;margin-left:12px}}
+.head{margin:0 0 26px}
+.head h3{font-family:"Noto Serif HK",serif;font-weight:600;font-size:1.7rem;margin:0 0 8px;
+  text-wrap:balance;letter-spacing:.03em}
+.meta{display:flex;gap:9px;align-items:center;font-size:.72rem;color:var(--ink-faint);letter-spacing:.1em}
+.chip{border:1px solid var(--grid);color:var(--accent);border-radius:999px;padding:2px 10px}
+.body p{font-family:"Noto Serif HK","Times New Roman",serif;font-size:var(--read);
+  line-height:var(--lh);text-indent:2em;margin:0 0 .55em;letter-spacing:.02em}
+.sn{cursor:pointer;border-radius:3px;padding:1px 0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .18s}
+.sn:hover{background:var(--surface-2)}
+.sn[data-on="1"]{background:var(--mark-wash);
+  box-shadow:0 0 0 2px var(--mark-wash), inset 0 -2px 0 var(--mark)}
+.pn{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+
+/* ---------- glossary ---------- */
+.gloss{margin-top:30px;padding-top:22px;border-top:2px solid var(--grid)}
+.gloss h4,.side h3{font-family:"Noto Serif HK",serif;font-size:1rem;margin:0 0 14px;font-weight:600}
+.gloss dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:0 22px}
+.gloss dt{font-family:"Noto Serif HK",serif;font-size:.98rem;padding:9px 0;
+  border-top:1px solid var(--rule);white-space:nowrap}
+.gloss dd{margin:0;padding:9px 0;border-top:1px solid var(--rule);
+  color:var(--ink-soft);font-size:.86rem;line-height:1.75}
+.gloss dt:first-of-type,.gloss dd:first-of-type{border-top:0}
+@media (max-width:560px){
+  .gloss dl{grid-template-columns:1fr;gap:0}
+  .gloss dd{border-top:0;padding-top:0;padding-bottom:11px}
+}
+
+/* ---------- polyphone side panel ---------- */
+.side{position:sticky;top:14px}
+.poly{display:flex;flex-direction:column;gap:0}
+.pitem{padding:13px 0;border-top:1px solid var(--rule)}
+.pitem:first-child{border-top:0;padding-top:0}
+.prow{display:flex;align-items:baseline;gap:10px}
+.pch{font-family:"Noto Serif HK",serif;font-size:1.5rem;line-height:1;color:var(--ink)}
+.jp{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border-radius:4px;padding:2px 7px;letter-spacing:.01em}
+.pex{margin:7px 0 0;font-size:.84rem;color:var(--ink);line-height:1.6}
+.palt{margin:4px 0 0;font-size:.78rem;color:var(--ink-faint);line-height:1.6}
+.palt b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-soft)}
+.pnote{margin:5px 0 0;font-size:.78rem;color:var(--ink-soft);line-height:1.65}
+.pnote.warn{color:var(--mark)}
+.side .lead{font-size:.78rem;color:var(--ink-faint);line-height:1.7;margin:0 0 14px}
+@media (max-width:1239px){
+  .side{position:static;margin-top:26px;background:var(--surface);border:1px solid var(--rule);
+    border-radius:10px;padding:22px 24px}
+  .poly{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px}
+  .pitem:nth-child(-n+2){border-top:0;padding-top:0}
+}
+@media (max-width:720px){.poly{grid-template-columns:1fr}.pitem:nth-child(2){border-top:1px solid var(--rule);padding-top:13px}}
+
+.foot{margin-top:30px;font-size:.74rem;color:var(--ink-faint);line-height:1.8;
+  border-top:1px solid var(--rule);padding-top:14px}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <h1>小四課文粵讀</h1>
+    <p>四年級上學期中文閱讀教材 · 七篇 · 逐句廣東話朗讀</p>
+    <span class="sp"></span>
+    <button class="ghost" id="theme" type="button">切換深／淺色</button>
+  </header>
+
+  <div class="cols">
+    <nav class="rail" aria-label="篇章">
+      <h2>篇　章</h2>
+      <ol id="rail"></ol>
+    </nav>
+
+    <main>
+      <div class="bar">
+        <button class="play" id="play" type="button">
+          <svg class="ico" id="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4L14 8z"/></svg>
+          <span id="playLabel">朗讀全篇</span>
+        </button>
+        <button class="step" id="prev" type="button" title="上一句" aria-label="上一句">‹</button>
+        <button class="step" id="next" type="button" title="下一句" aria-label="下一句">›</button>
+
+        <span class="ctl"><label for="rate">語速</label>
+          <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.8">
+          <span class="val" id="rateVal">0.80</span></span>
+
+        <label class="toggle" id="echoWrap" data-on="0">
+          <input type="checkbox" id="echo"> 跟讀停頓
+        </label>
+
+        <span class="ctl"><label for="voice">聲音</label>
+          <select id="voice"></select></span>
+
+        <span class="sizes" role="group" aria-label="字級">
+          <button type="button" data-size="0" aria-pressed="false">小</button>
+          <button type="button" data-size="1" aria-pressed="true">中</button>
+          <button type="button" data-size="2" aria-pressed="false">大</button>
+        </span>
+
+        <span class="count" id="count">— / —</span>
+      </div>
+
+      <div id="notice"></div>
+
+      <article class="sheet">
+        <div class="prog"><i id="prog"></i></div>
+        <div class="sheet-in">
+          <div class="head">
+            <h3 id="title"></h3>
+            <div class="meta"><span class="chip" id="genre"></span><span id="chars"></span></div>
+          </div>
+          <div class="body" id="body"></div>
+          <section class="gloss">
+            <h4>詞語表</h4>
+            <dl id="gloss"></dl>
+          </section>
+        </div>
+      </article>
+
+      <p class="foot">
+        朗讀由裝置內置的廣東話語音合成即時生成，不會上載任何資料。
+        機器讀音偶有出入，正式教學前請先看右邊的多音字表核對。
+      </p>
+    </main>
+
+    <aside class="side">
+      <h2>本篇多音字</h2>
+      <p class="lead">機器朗讀最容易讀錯的字。教學前先核對，也可直接當作字詞教學點。</p>
+      <div class="poly" id="poly"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const DATA = {"lessons":[{"no":1,"title":"最後一棒","genre":"記事文","chars":400,"paras":[[{"h":"去年十月，學校在<u class=\"pn\">灣仔運動場</u>舉行陸運會。","t":"去年十月，學校在灣仔運動場舉行陸運會。"},{"h":"班主任<u class=\"pn\">陳</u>老師宣布，四年級女子接力賽的最後一棒，由我來跑。","t":"班主任陳老師宣布，四年級女子接力賽的最後一棒，由我來跑。"}],[{"h":"聽到自己的名字，我又高興又害怕。","t":"聽到自己的名字，我又高興又害怕。"},{"h":"接力是全班的事，一棒交一棒，","t":"接力是全班的事，一棒交一棒，"},{"h":"只要一人失手，前面的努力便會白費。","t":"只要一人失手，前面的努力便會白費。"},{"h":"此後兩星期，我每天放學都留在操場練習接棒，練得汗流浹背。","t":"此後兩星期，我每天放學都留在操場練習接棒，練得汗流浹背。"}],[{"h":"比賽那天陽光普照，各班選手在起跑線前摩拳擦掌。","t":"比賽那天陽光普照，各班選手在起跑線前摩拳擦掌。"},{"h":"哨子一響，第一棒的<u class=\"pn\">黃巧兒</u>像箭一般衝了出去。","t":"哨子一響，第一棒的黃巧兒像箭一般衝了出去。"},{"h":"我站在最後一段跑道上，全神貫注地盯着跑近的隊友。","t":"我站在最後一段跑道上，全神貫注地盯着跑近的隊友。"},{"h":"接力棒一到手，我便拔足狂奔。","t":"接力棒一到手，我便拔足狂奔。"}],[{"h":"跑到彎位，我一時不留神，","t":"跑到彎位，我一時不留神，"},{"h":"右腳絆了一下，整個人摔在地上，","t":"右腳絆了一下，整個人摔在地上，"},{"h":"膝蓋火辣辣地痛。","t":"膝蓋火辣辣地痛。"},{"h":"其他選手一個接一個超越我。","t":"其他選手一個接一個超越我。"},{"h":"那一刻，我幾乎想放棄。","t":"那一刻，我幾乎想放棄。"}],[{"h":"「起來！起來！」","t":"起來！起來！"},{"h":"看台上的呼喊聲此起彼落。","t":"看台上的呼喊聲此起彼落。"},{"h":"我抬起頭，看見隊友都站在終點揮手。","t":"我抬起頭，看見隊友都站在終點揮手。"},{"h":"我咬緊牙關，撐着地面站起來，一拐一拐地跑完餘下的路。","t":"我咬緊牙關，撐着地面站起來，一拐一拐地跑完餘下的路。"}],[{"h":"衝過終點時，我們是最後一名。","t":"衝過終點時，我們是最後一名。"},{"h":"我又痛又難過，眼淚在眼眶裏打轉。","t":"我又痛又難過，眼淚在眼眶裏打轉。"},{"h":"<u class=\"pn\">陳</u>老師蹲下來替我包紮，說：「跌倒不要緊，肯站起來才最要緊。」","t":"陳老師蹲下來替我包紮，說：跌倒不要緊，肯站起來才最要緊。"},{"h":"隊友一擁而上，異口同聲地喊：「你跑完了！」","t":"隊友一擁而上，異口同聲地喊：你跑完了！"}],[{"h":"那條磨破的運動褲，媽媽替我補好了。","t":"那條磨破的運動褲，媽媽替我補好了。"},{"h":"每次看見那塊補丁，我都會想起那天——名次我早已忘記，","t":"每次看見那塊補丁，我都會想起那天，名次我早已忘記，"},{"h":"站起來的那一下，卻教我畢生難忘。","t":"站起來的那一下，卻教我畢生難忘。"}]],"words":[{"w":"汗流浹背","d":"汗水濕透了背部，形容非常辛苦或炎熱。"},{"w":"陽光普照","d":"陽光照遍各處，形容天氣晴朗。"},{"w":"摩拳擦掌","d":"擦擦手掌、動動拳頭，形容準備大幹一場的樣子。"},{"w":"全神貫注","d":"把全部精神集中在一件事上。"},{"w":"拔足狂奔","d":"邁開腳步拚命向前跑。"},{"w":"火辣辣","d":"像火燒一樣的疼痛或熱。"},{"w":"此起彼落","d":"這邊剛停，那邊又響起，形容聲音接連不斷。"},{"w":"咬緊牙關","d":"忍住痛苦，堅持下去。"},{"w":"一拐一拐","d":"走路一高一低、不穩定的樣子。"},{"w":"一擁而上","d":"一羣人同時湧上前去。"},{"w":"異口同聲","d":"大家不約而同地說出同樣的話。"},{"w":"畢生難忘","d":"一輩子也忘不了。"},{"w":"失手","d":"做事時一時大意而出錯。"},{"w":"補丁","d":"縫在破洞上的一塊布。"}],"poly":[{"c":"教","j":"gaau3","e":"卻教我畢生難忘","o":"gaau1（教書、教仔）","n":"此處「教」解作「令、使」，讀 gaau3。"},{"c":"着","j":"zyu6","e":"盯着、撐着","o":"zoek6（睡着、着火）／zoek3（着衫）","n":"表示動作持續的「着」讀 zyu6。"},{"c":"磨","j":"mo4","e":"磨破的運動褲","o":"mo6（石磨、磨坊）","n":"作動詞讀 mo4，作名詞讀 mo6。"},{"c":"難","j":"naan4","e":"難過、畢生難忘","o":"naan6（災難、患難）","n":""},{"c":"浹","j":"zip3","e":"汗流浹背","o":"","n":"常誤讀成 gaap3，正音 zip3。"},{"c":"紮","j":"zaat3","e":"包紮","o":"","n":""},{"c":"絆","j":"bun6","e":"右腳絆了一下","o":"","n":""},{"c":"蹲","j":"cyun4","e":"蹲下來","o":"","n":"口語多說「踎 mau1」，朗讀用 cyun4。"}]},{"no":2,"title":"香港的颱風信號","genre":"說明文","chars":370,"paras":[[{"h":"每年五月至十一月，是<u class=\"pn\">香港</u>的颱風季節。","t":"每年五月至十一月，是香港的颱風季節。"},{"h":"每逢颱風逼近，電視和電台都會不斷報道：","t":"每逢颱風逼近，電視和電台都會不斷報道："},{"h":"「<u class=\"pn\">香港天文台</u>已發出三號強風信號。」","t":"香港天文台已發出三號強風信號。"},{"h":"這些號碼究竟代表甚麼？","t":"這些號碼究竟代表甚麼？"}],[{"h":"颱風是在海洋上形成的巨大風暴。","t":"颱風是在海洋上形成的巨大風暴。"},{"h":"夏天，<u class=\"pn\">太平洋</u>和<u class=\"pn\">南海</u>的海水受熱蒸發，","t":"夏天，太平洋和南海的海水受熱蒸發，"},{"h":"水氣不斷上升，四周的空氣湧來補充，","t":"水氣不斷上升，四周的空氣湧來補充，"},{"h":"慢慢旋轉成一個大漩渦，這就是颱風。","t":"慢慢旋轉成一個大漩渦，這就是颱風。"},{"h":"它由外向內愈轉愈急，中心一帶反而風平浪靜，稱為「風眼」。","t":"它由外向內愈轉愈急，中心一帶反而風平浪靜，稱為風眼。"}],[{"h":"為了讓市民及早防備，<u class=\"pn\">香港天文台</u>設有一套熱帶氣旋警告信號，共分五級。","t":"為了讓市民及早防備，香港天文台設有一套熱帶氣旋警告信號，共分五級。"},{"h":"一號戒備信號表示有熱帶氣旋接近，市民應留意最新消息。","t":"一號戒備信號表示有熱帶氣旋接近，市民應留意最新消息。"},{"h":"三號強風信號表示風力增強，海面波濤洶湧，不宜到海邊遊玩。","t":"三號強風信號表示風力增強，海面波濤洶湧，不宜到海邊遊玩。"},{"h":"八號烈風或暴風信號一經發出，","t":"八號烈風或暴風信號一經發出，"},{"h":"學校停課，大部分公司也會讓員工回家。","t":"學校停課，大部分公司也會讓員工回家。"},{"h":"九號和十號代表風力更猛，這時千萬不要外出。","t":"九號和十號代表風力更猛，這時千萬不要外出。"}],[{"h":"有趣的是，信號的號碼並不連續，一號之後就是三號。","t":"有趣的是，信號的號碼並不連續，一號之後就是三號。"},{"h":"這是百多年前留下來的安排，一直沿用至今。","t":"這是百多年前留下來的安排，一直沿用至今。"}],[{"h":"除了風，颱風還帶來暴雨和風暴潮，可能引致水浸和山泥傾瀉。","t":"除了風，颱風還帶來暴雨和風暴潮，可能引致水浸和山泥傾瀉。"},{"h":"因此颱風來臨之前，我們應收好露台的物品，","t":"因此颱風來臨之前，我們應收好露台的物品，"},{"h":"準備好手電筒和食物，並且留在家中，切勿掉以輕心。","t":"準備好手電筒和食物，並且留在家中，切勿掉以輕心。"}]],"words":[{"w":"逼近","d":"十分接近，快要來到。"},{"w":"蒸發","d":"水受熱後變成水氣，散到空氣中。"},{"w":"漩渦","d":"水或空氣打轉時形成的圈。"},{"w":"風平浪靜","d":"沒有風，浪也平靜，形容十分平靜。"},{"w":"熱帶氣旋","d":"在熱帶海洋上形成的強烈風暴，颱風是其中一種。"},{"w":"戒備","d":"提高警覺，預先做好防備。"},{"w":"波濤洶湧","d":"波浪又大又急。"},{"w":"烈風","d":"風力很猛的大風。"},{"w":"沿用","d":"一直繼續使用原有的方法。"},{"w":"風暴潮","d":"颱風把海水推高，令沿岸水位上升的現象。"},{"w":"山泥傾瀉","d":"山坡上的泥土和石塊塌下來。"},{"w":"露台","d":"房屋外面沒有屋頂的平台。"},{"w":"掉以輕心","d":"不加重視，隨隨便便地對待。"}],"poly":[{"c":"分","j":"fan1","e":"共分五級（動詞）","o":"fan6（大部分、部分）","n":"★同篇兩讀：「共分」fan1、「大部分」fan6。"},{"c":"為","j":"wai6","e":"為了讓市民及早防備","o":"wai4（以為、認為、成為）","n":"表示目的讀 wai6。"},{"c":"轉","j":"zyun3","e":"旋轉、愈轉愈急","o":"zyun2（轉身、轉彎）","n":""},{"c":"應","j":"jing1","e":"市民應留意","o":"jing3（答應、反應）","n":"解作「應該」讀 jing1。"},{"c":"強","j":"koeng4","e":"強風、風力增強","o":"koeng5（勉強、強迫）","n":""},{"c":"號","j":"hou6","e":"三號、號碼","o":"hou4（號叫、哀號）","n":""},{"c":"中","j":"zung1","e":"中心一帶","o":"zung3（中獎、命中）","n":""},{"c":"漩","j":"syun4","e":"大漩渦 syun4 wo1","o":"","n":""},{"c":"瀉","j":"se3","e":"山泥傾瀉 king1 se3","o":"","n":""}]},{"no":3,"title":"大澳半日遊","genre":"遊記","chars":360,"paras":[[{"h":"暑假的一個早上，爸爸帶我和弟弟到<u class=\"pn\">大嶼山</u>的<u class=\"pn\">大澳</u>遊覽。","t":"暑假的一個早上，爸爸帶我和弟弟到大嶼山的大澳遊覽。"}],[{"h":"我們先在<u class=\"pn\">東涌</u>乘搭巴士。","t":"我們先在東涌乘搭巴士。"},{"h":"車子沿着彎彎曲曲的山路前行，","t":"車子沿着彎彎曲曲的山路前行，"},{"h":"左邊是連綿的山巒，右邊是一望無際的大海，","t":"左邊是連綿的山巒，右邊是一望無際的大海，"},{"h":"看得我目不暇給。","t":"看得我目不暇給。"},{"h":"約一小時後，司機一喊「<u class=\"pn\">大澳</u>到了」，我們便急不及待地跳下車。","t":"約一小時後，司機一喊大澳到了，我們便急不及待地跳下車。"}],[{"h":"<u class=\"pn\">大澳</u>是一條古老的漁村，素有「<u class=\"pn\">東方威尼斯</u>」之稱。","t":"大澳是一條古老的漁村，素有東方威尼斯之稱。"},{"h":"一走進村裏，鹹魚和蝦醬的氣味撲鼻而來。","t":"一走進村裏，鹹魚和蝦醬的氣味撲鼻而來。"},{"h":"兩旁的棚屋一間緊挨一間，","t":"兩旁的棚屋一間緊挨一間，"},{"h":"全用木柱撐在水面上，屋與屋之間架着窄窄的木橋。","t":"全用木柱撐在水面上，屋與屋之間架着窄窄的木橋。"},{"h":"居民坐在門前修補漁網，見到遊客也只是微微一笑，神態悠閒。","t":"居民坐在門前修補漁網，見到遊客也只是微微一笑，神態悠閒。"}],[{"h":"爸爸替我們租了一艘小艇。","t":"爸爸替我們租了一艘小艇。"},{"h":"小艇在水道間穿梭，兩旁的棚屋不斷後退。","t":"小艇在水道間穿梭，兩旁的棚屋不斷後退。"},{"h":"駛出海面時，船家忽然叫道：「快看！」","t":"駛出海面時，船家忽然叫道：快看！"},{"h":"只見遠處水面掠過一道粉紅色的身影，一起一伏——那是白海豚！","t":"只見遠處水面掠過一道粉紅色的身影，一起一伏，那是白海豚！"},{"h":"我和弟弟不禁歡呼起來，卻又生怕聲音太大，把牠嚇跑了。","t":"我和弟弟不禁歡呼起來，卻又生怕聲音太大，把牠嚇跑了。"}],[{"h":"上岸後，我們在橋邊買了一串炭燒魷魚，坐在石階上邊吃邊看夕陽。","t":"上岸後，我們在橋邊買了一串炭燒魷魚，坐在石階上邊吃邊看夕陽。"},{"h":"海水被染成金黃色，棚屋的影子長長地印在水面上。","t":"海水被染成金黃色，棚屋的影子長長地印在水面上。"}],[{"h":"回程的車上，弟弟已經睡着了，我卻一直望着窗外。","t":"回程的車上，弟弟已經睡着了，我卻一直望着窗外。"},{"h":"原來<u class=\"pn\">香港</u>除了高樓大廈，還有這樣寧靜的一角。","t":"原來香港除了高樓大廈，還有這樣寧靜的一角。"}]],"words":[{"w":"遊覽","d":"到各處觀看風景。"},{"w":"山巒","d":"連綿起伏的羣山。"},{"w":"連綿","d":"接連不斷。"},{"w":"一望無際","d":"一眼望去，看不到盡頭。"},{"w":"目不暇給","d":"東西太多太美，眼睛看不過來。"},{"w":"急不及待","d":"急得不能再等。"},{"w":"漁村","d":"以捕魚為生的村落。"},{"w":"蝦醬","d":"用小蝦醃製而成的調味料，是大澳的著名特產。"},{"w":"撲鼻而來","d":"氣味一下子衝到鼻子裏。"},{"w":"棚屋","d":"用木柱架在水面上建成的房屋。"},{"w":"緊挨","d":"緊緊靠在一起。"},{"w":"悠閒","d":"從容自在，不慌不忙。"},{"w":"穿梭","d":"像織布的梭子來回移動，形容來往頻繁。"},{"w":"不禁","d":"忍不住。"},{"w":"生怕","d":"很擔心、很害怕會發生某件事。"}],"poly":[{"c":"嶼","j":"jyu4","e":"大嶼山 daai6 jyu4 saan1","o":"zeoi6（島嶼 dou2 zeoi6）","n":"★全篇最易讀錯：地名約定俗成讀 jyu4，不讀 zeoi6。"},{"c":"澳","j":"ou3","e":"大澳、澳門","o":"","n":"聲母不送氣，不讀 ngou3。"},{"c":"給","j":"kap1","e":"目不暇給 muk6 bat1 haa6 kap1","o":"","n":"全篇易錯：讀 kap1（同「供給」），不可讀作「畀 bei2」。"},{"c":"着","j":"zyu6","e":"架着、望着（持續）","o":"zoek6（睡着了）","n":"★同篇兩讀：「望着」zyu6、「睡着」zoek6。"},{"c":"嚇","j":"haak3","e":"把牠嚇跑了","o":"hak1（恐嚇 hung2 hak1）","n":""},{"c":"行","j":"hang4","e":"沿着山路前行","o":"hong4（銀行、行列）","n":""},{"c":"乘","j":"sing4","e":"乘搭巴士","o":"sing6（千乘之國）","n":""},{"c":"挨","j":"aai1","e":"一間緊挨一間","o":"ngaai4（挨罵、挨餓）","n":""},{"c":"艘","j":"sau1","e":"一艘小艇","o":"","n":""},{"c":"梭","j":"so1","e":"穿梭 cyun1 so1","o":"","n":""}]},{"no":4,"title":"遲來的對不起","genre":"記事文","chars":380,"paras":[[{"h":"上學期的一個早上，我發現書包裏那枝新鋼筆不見了。","t":"上學期的一個早上，我發現書包裏那枝新鋼筆不見了。"}],[{"h":"那枝筆是外婆送的生日禮物，筆桿上刻着我的名字。","t":"那枝筆是外婆送的生日禮物，筆桿上刻着我的名字。"},{"h":"我把書包翻了三遍，抽屜也找遍了，仍然不見蹤影。","t":"我把書包翻了三遍，抽屜也找遍了，仍然不見蹤影。"},{"h":"我急得團團轉，忽然想起小息時只有鄰座的<u class=\"pn\">周天朗</u>留在課室。","t":"我急得團團轉，忽然想起小息時只有鄰座的周天朗留在課室。"}],[{"h":"我走到他面前，理直氣壯地問：「你有沒有拿我的鋼筆？」","t":"我走到他面前，理直氣壯地問：你有沒有拿我的鋼筆？"},{"h":"他愣了一下，漲紅了臉說：「我沒有。」","t":"他愣了一下，漲紅了臉說：我沒有。"},{"h":"我卻一口咬定是他，冷冷地說：「除了你還有誰？」","t":"我卻一口咬定是他，冷冷地說：除了你還有誰？"},{"h":"他張了張嘴，甚麼也沒有說，低下頭去。","t":"他張了張嘴，甚麼也沒有說，低下頭去。"}],[{"h":"那天以後，我們沒有再說話。","t":"那天以後，我們沒有再說話。"},{"h":"他上課時不再向我借橡皮擦，小息也獨自一人坐在走廊。","t":"他上課時不再向我借橡皮擦，小息也獨自一人坐在走廊。"},{"h":"我心裏隱隱覺得不安，卻拉不下臉來。","t":"我心裏隱隱覺得不安，卻拉不下臉來。"}],[{"h":"星期五放學，我收拾書桌，把課本一本一本搬出來。","t":"星期五放學，我收拾書桌，把課本一本一本搬出來。"},{"h":"就在最底層的圖書袋裏，那枝鋼筆靜靜地躺着——原來我上星期借書時，","t":"就在最底層的圖書袋裏，那枝鋼筆靜靜地躺着，原來我上星期借書時，"},{"h":"順手把它放了進去。","t":"順手把它放了進去。"}],[{"h":"我呆呆地看着那枝筆，臉上一陣發熱。","t":"我呆呆地看着那枝筆，臉上一陣發熱。"},{"h":"第二天回校，我在課室門口徘徊了很久，","t":"第二天回校，我在課室門口徘徊了很久，"},{"h":"才鼓起勇氣走到<u class=\"pn\">周天朗</u>面前，","t":"才鼓起勇氣走到周天朗面前，"},{"h":"把筆拿出來，說：「對不起，","t":"把筆拿出來，說：對不起，"},{"h":"是我錯怪了你。」","t":"是我錯怪了你。"},{"h":"他看了我一眼，笑了笑：「我還以為你不理我了。」","t":"他看了我一眼，笑了笑：我還以為你不理我了。"}],[{"h":"那天小息，我們又一起到操場玩。","t":"那天小息，我們又一起到操場玩。"},{"h":"我終於明白：懷疑別人只需一秒，向別人道歉，卻需要很大的勇氣。","t":"我終於明白：懷疑別人只需一秒，向別人道歉，卻需要很大的勇氣。"}]],"words":[{"w":"不見蹤影","d":"完全找不到，看不見。"},{"w":"團團轉","d":"急得四處走動，不知怎麼辦。"},{"w":"理直氣壯","d":"自以為有道理，說話十分大聲。"},{"w":"愣","d":"一時反應不過來，發起呆來。"},{"w":"漲紅","d":"因為緊張、羞愧或生氣，臉變得通紅。"},{"w":"一口咬定","d":"十分肯定地認為就是這樣，不肯改變。"},{"w":"隱隱","d":"隱約，不太明顯。"},{"w":"拉不下臉","d":"因為愛面子，不好意思開口。"},{"w":"順手","d":"做一件事的時候順便做另一件事。"},{"w":"呆呆","d":"發愣、沒有反應的樣子。"},{"w":"徘徊","d":"在一個地方來回走動，拿不定主意。"},{"w":"鼓起勇氣","d":"提起膽量，去做害怕的事。"},{"w":"錯怪","d":"弄錯了事實而責怪別人。"},{"w":"懷疑","d":"心裏不肯定，覺得可能不是真的。"}],"poly":[{"c":"為","j":"wai4","e":"我還以為你不理我了","o":"wai6（為了、為甚麼）","n":"★與第二課對照：「以為」wai4、「為了」wai6。"},{"c":"呆","j":"daai1","e":"呆呆地看着","o":"ngoi4（呆板 ngoi4 baan2）","n":""},{"c":"徊","j":"wui4","e":"徘徊 pui4 wui4","o":"","n":"常誤讀成 pui4 fui4。"},{"c":"愣","j":"ling6","e":"他愣了一下","o":"","n":""},{"c":"轉","j":"zyun3","e":"急得團團轉","o":"zyun2（轉身）","n":""},{"c":"漲","j":"zoeng3","e":"漲紅了臉","o":"","n":""},{"c":"遍","j":"pin3","e":"翻了三遍","o":"","n":""},{"c":"咬","j":"ngaau5","e":"一口咬定","o":"","n":""},{"c":"躺","j":"tong2","e":"靜靜地躺着","o":"","n":""}]},{"no":5,"title":"紙是怎樣造出來的","genre":"說明文","chars":350,"paras":[[{"h":"我們每天都用紙：課本、作業、報紙、紙巾……可是有沒有想過，","t":"我們每天都用紙：課本、作業、報紙、紙巾，可是有沒有想過，"},{"h":"這一張張潔白的紙是怎樣造出來的？","t":"這一張張潔白的紙是怎樣造出來的？"}],[{"h":"在紙發明以前，古人把字刻在龜甲和竹片上。","t":"在紙發明以前，古人把字刻在龜甲和竹片上。"},{"h":"竹片又重又佔地方，讀一部書往往要用幾輛車來運。","t":"竹片又重又佔地方，讀一部書往往要用幾輛車來運。"},{"h":"到了<u class=\"pn\">東漢</u>，一位名叫<u class=\"pn\">蔡倫</u>的官員改良了造紙的方法。","t":"到了東漢，一位名叫蔡倫的官員改良了造紙的方法。"},{"h":"他用樹皮、破布和舊漁網等便宜的材料造紙，","t":"他用樹皮、破布和舊漁網等便宜的材料造紙，"},{"h":"造出來的紙又輕又薄，價錢便宜，","t":"造出來的紙又輕又薄，價錢便宜，"},{"h":"書寫從此方便多了。","t":"書寫從此方便多了。"},{"h":"這種紙後來稱為「<u class=\"pn\">蔡侯紙</u>」。","t":"這種紙後來稱為蔡侯紙。"}],[{"h":"今天的造紙廠，用的仍然是相似的原理。","t":"今天的造紙廠，用的仍然是相似的原理。"},{"h":"首先把木材切成細小的碎片，加入清水和藥液，煮成濃稠的紙漿；","t":"首先把木材切成細小的碎片，加入清水和藥液，煮成濃稠的紙漿；"},{"h":"接着除去紙漿中的雜質，有時還要漂白；","t":"接着除去紙漿中的雜質，有時還要漂白；"},{"h":"然後把紙漿均勻地鋪在細密的網上，","t":"然後把紙漿均勻地鋪在細密的網上，"},{"h":"讓水分慢慢流走，剩下一層薄薄的纖維；","t":"讓水分慢慢流走，剩下一層薄薄的纖維；"},{"h":"最後經過壓平和烘乾，一張紙便完成了。","t":"最後經過壓平和烘乾，一張紙便完成了。"},{"h":"整個過程工序繁多，缺一不可。","t":"整個過程工序繁多，缺一不可。"}],[{"h":"造一噸紙，大約需要砍伐二十棵大樹。","t":"造一噸紙，大約需要砍伐二十棵大樹。"},{"h":"因此我們應該珍惜用紙：草稿紙寫完正面再寫背面，","t":"因此我們應該珍惜用紙：草稿紙寫完正面再寫背面，"},{"h":"用過的紙張分類回收。","t":"用過的紙張分類回收。"},{"h":"回收得來的廢紙，可以重新打成紙漿，造成再造紙。","t":"回收得來的廢紙，可以重新打成紙漿，造成再造紙。"}],[{"h":"一張紙看似微不足道，背後卻是一棵大樹和許多人的心血。","t":"一張紙看似微不足道，背後卻是一棵大樹和許多人的心血。"}]],"words":[{"w":"潔白","d":"純淨的白色。"},{"w":"龜甲","d":"烏龜的殼，古人曾在上面刻字。"},{"w":"改良","d":"把原有的方法或東西加以改善。"},{"w":"原理","d":"事情背後的基本道理。"},{"w":"紙漿","d":"把木材等打碎、煮爛後成為的糊狀物，是造紙的材料。"},{"w":"濃稠","d":"又濃又厚，不容易流動。"},{"w":"雜質","d":"混雜在裏面、不純淨的東西。"},{"w":"漂白","d":"用藥物除去物件的顏色，使它變白。"},{"w":"均勻","d":"分布得很平均，各處一樣。"},{"w":"纖維","d":"又細又長的絲狀物質。"},{"w":"烘乾","d":"用熱力把水分蒸走。"},{"w":"工序","d":"製造過程中一個接一個的步驟。"},{"w":"砍伐","d":"把樹木斬下來。"},{"w":"微不足道","d":"細小得不值得一提。"}],"poly":[{"c":"便","j":"pin4","e":"價錢便宜 pin4 ji4","o":"bin6（方便、便利）","n":"★最易讀錯：「便宜」讀 pin4 ji4。"},{"c":"重","j":"cung5","e":"竹片又重又佔地方","o":"cung4（重複、重新、重陽）","n":"★與第六課對照：「又重」cung5、「重陽」cung4。"},{"c":"稱","j":"cing1","e":"後來稱為「蔡侯紙」","o":"cing3（勻稱、相稱）","n":""},{"c":"龜","j":"gwai1","e":"龜甲 gwai1 gaap3","o":"gwan1（龜裂）","n":""},{"c":"漂","j":"piu3","e":"有時還要漂白","o":"piu1（漂浮、漂流）","n":""},{"c":"纖","j":"cim1","e":"纖維 cim1 wai4","o":"","n":"常誤讀成 zim1。"},{"c":"分","j":"fan1","e":"分類回收（動詞）","o":"fan6（部分）","n":""},{"c":"砍","j":"ham2","e":"砍伐 ham2 fat6","o":"","n":""},{"c":"稠","j":"cau4","e":"濃稠的紙漿","o":"","n":""},{"c":"噸","j":"deon1","e":"造一噸紙","o":"","n":""}]},{"no":6,"title":"登獅子山","genre":"遊記","chars":360,"paras":[[{"h":"重陽節那天早上，爸爸提議一家人去爬山。","t":"重陽節那天早上，爸爸提議一家人去爬山。"},{"h":"「今天我們登<u class=\"pn\">獅子山</u>。」他說。","t":"今天我們登獅子山。他說。"}],[{"h":"我們在<u class=\"pn\">黃大仙</u>乘車到<u class=\"pn\">沙田坳道</u>，再沿石級上山。","t":"我們在黃大仙乘車到沙田坳道，再沿石級上山。"},{"h":"起初一段路兩旁都是樹，陽光透過葉縫灑下來，","t":"起初一段路兩旁都是樹，陽光透過葉縫灑下來，"},{"h":"地上鋪滿斑駁的光影。","t":"地上鋪滿斑駁的光影。"},{"h":"山風徐徐吹來，涼快極了。","t":"山風徐徐吹來，涼快極了。"},{"h":"妹妹一馬當先，不到十分鐘卻已經氣喘吁吁，坐在石上不肯走。","t":"妹妹一馬當先，不到十分鐘卻已經氣喘吁吁，坐在石上不肯走。"}],[{"h":"「還有一半路呢。」","t":"還有一半路呢。"},{"h":"爸爸笑着遞給她一瓶水，「爬山跟做事一樣，慢慢走，總會到。」","t":"爸爸笑着遞給她一瓶水，爬山跟做事一樣，慢慢走，總會到。"}],[{"h":"愈往上走，樹木愈稀疏，山路也愈陡。","t":"愈往上走，樹木愈稀疏，山路也愈陡。"},{"h":"有一段要手腳並用，攀着石頭前進。","t":"有一段要手腳並用，攀着石頭前進。"},{"h":"我不敢往下望，只緊緊跟着爸爸的腳步。","t":"我不敢往下望，只緊緊跟着爸爸的腳步。"},{"h":"走了大約一個半小時，眼前豁然開朗——我們到了山頂。","t":"走了大約一個半小時，眼前豁然開朗，我們到了山頂。"}],[{"h":"站在那塊大石旁向南望，整個<u class=\"pn\">九龍</u>盡收眼底：","t":"站在那塊大石旁向南望，整個九龍盡收眼底："},{"h":"一幢幢高樓像積木一樣排列着，","t":"一幢幢高樓像積木一樣排列着，"},{"h":"遠處的<u class=\"pn\">維多利亞港</u>閃着粼粼波光，","t":"遠處的維多利亞港閃着粼粼波光，"},{"h":"<u class=\"pn\">香港島</u>的山影隱在薄霧之中。","t":"香港島的山影隱在薄霧之中。"},{"h":"回頭向北望，<u class=\"pn\">沙田</u>的樓房和<u class=\"pn\">城門河</u>又是另一番景象。","t":"回頭向北望，沙田的樓房和城門河又是另一番景象。"},{"h":"山風把汗水吹乾，我張開雙臂，忍不住大叫了一聲。","t":"山風把汗水吹乾，我張開雙臂，忍不住大叫了一聲。"}],[{"h":"下山的時候，妹妹反而走在最前面。","t":"下山的時候，妹妹反而走在最前面。"},{"h":"她說：「原來上到山頂，真的不同。」","t":"她說：原來上到山頂，真的不同。"}],[{"h":"那天我終於明白，為甚麼那麼多人喜歡爬山——最好的風景，","t":"那天我終於明白，為甚麼那麼多人喜歡爬山，最好的風景，"},{"h":"總是留給肯繼續走下去的人。","t":"總是留給肯繼續走下去的人。"}]],"words":[{"w":"提議","d":"提出建議。"},{"w":"石級","d":"用石頭砌成的台階。"},{"w":"斑駁","d":"顏色深淺交錯，不夠整齊。"},{"w":"徐徐","d":"慢慢地。"},{"w":"一馬當先","d":"走在最前面，帶頭前進。"},{"w":"氣喘吁吁","d":"呼吸急促，上氣不接下氣。"},{"w":"稀疏","d":"稀少而分散，不密集。"},{"w":"陡","d":"坡度很大，很難攀登。"},{"w":"手腳並用","d":"手和腳一起使用，形容攀爬吃力。"},{"w":"豁然開朗","d":"由狹窄昏暗一下子變得開闊明亮。"},{"w":"盡收眼底","d":"所有景物都看得一清二楚。"},{"w":"粼粼","d":"水面波光閃動的樣子。"},{"w":"薄霧","d":"淡淡的霧氣。"},{"w":"景象","d":"眼前所見的情景。"}],"poly":[{"c":"重","j":"cung4","e":"重陽節 cung4 joeng4 zit3","o":"cung5（又重又佔地方）","n":"★與第五課對照。"},{"c":"縫","j":"fung6","e":"陽光透過葉縫（名詞）","o":"fung4（縫衣服，動詞）","n":""},{"c":"豁","j":"kut3","e":"豁然開朗 kut3 jin4","o":"waat6（豁出去）","n":""},{"c":"幢","j":"cong4","e":"一幢幢高樓","o":"","n":"樓房量詞，讀 cong4。"},{"c":"當","j":"dong1","e":"一馬當先","o":"dong3（上當、當作）","n":""},{"c":"番","j":"faan1","e":"又是另一番景象","o":"","n":""},{"c":"陡","j":"dau2","e":"山路也愈陡","o":"","n":""},{"c":"駁","j":"bok3","e":"斑駁 baan1 bok3 的光影","o":"","n":""},{"c":"粼","j":"leon4","e":"粼粼波光","o":"","n":""},{"c":"為","j":"wai6","e":"為甚麼那麼多人喜歡爬山","o":"wai4（以為）","n":""}]},{"no":7,"title":"外婆的蘿蔔糕","genre":"記事文","chars":380,"paras":[[{"h":"每年農曆年廿八，我都會跟媽媽回<u class=\"pn\">元朗</u>外婆家，看她做蘿蔔糕。","t":"每年農曆年廿八，我都會跟媽媽回元朗外婆家，看她做蘿蔔糕。"},{"h":"外婆是<u class=\"pn\">順德</u>人，這門手藝是跟她母親學的。","t":"外婆是順德人，這門手藝是跟她母親學的。"}],[{"h":"外婆的廚房不大，一張矮桌、一個蒸籠，就是全部家當。","t":"外婆的廚房不大，一張矮桌、一個蒸籠，就是全部家當。"},{"h":"她說這個蒸籠比媽媽的年紀還要大。","t":"她說這個蒸籠比媽媽的年紀還要大。"}],[{"h":"去年，外婆第一次讓我幫忙。","t":"去年，外婆第一次讓我幫忙。"},{"h":"她把幾條白蘿蔔放在我面前，教我用刨子刨成細絲。","t":"她把幾條白蘿蔔放在我面前，教我用刨子刨成細絲。"},{"h":"我起初刨得歪歪斜斜，粗的粗、細的細，","t":"我起初刨得歪歪斜斜，粗的粗、細的細，"},{"h":"外婆卻不慌不忙，一邊示範一邊說：","t":"外婆卻不慌不忙，一邊示範一邊說："},{"h":"「手要穩，心要靜。」","t":"手要穩，心要靜。"},{"h":"不到半小時，我的手臂已經酸了，","t":"不到半小時，我的手臂已經酸了，"},{"h":"可是看見蘿蔔絲堆成一座小山，","t":"可是看見蘿蔔絲堆成一座小山，"},{"h":"心裏又有點得意。","t":"心裏又有點得意。"}],[{"h":"接着是炒料。","t":"接着是炒料。"},{"h":"臘腸、蝦米和冬菇在鍋裏「嗤嗤」作響，","t":"臘腸、蝦米和冬菇在鍋裏嗤嗤作響，"},{"h":"香味瀰漫整間屋子，令我垂涎欲滴。","t":"香味瀰漫整間屋子，令我垂涎欲滴。"},{"h":"外婆把粘米粉、清水和蘿蔔絲拌成糊狀，","t":"外婆把粘米粉、清水和蘿蔔絲拌成糊狀，"},{"h":"倒進鋪了油紙的糕盤，再放進蒸籠。","t":"倒進鋪了油紙的糕盤，再放進蒸籠。"}],[{"h":"「要蒸一個小時。」","t":"要蒸一個小時。"},{"h":"她說，「心急吃不了熱豆腐。」","t":"她說，心急吃不了熱豆腐。"}],[{"h":"那一個小時特別漫長。","t":"那一個小時特別漫長。"},{"h":"我在廚房外走來走去，不時掀開蓋子偷看，","t":"我在廚房外走來走去，不時掀開蓋子偷看，"},{"h":"白霧撲面而來，甚麼也看不見。","t":"白霧撲面而來，甚麼也看不見。"}],[{"h":"蒸好的蘿蔔糕熱氣騰騰。","t":"蒸好的蘿蔔糕熱氣騰騰。"},{"h":"外婆切下第一塊給我，我燙得左手換右手，卻捨不得放下。","t":"外婆切下第一塊給我，我燙得左手換右手，卻捨不得放下。"},{"h":"那味道又香又暖，跟街上買的截然不同。","t":"那味道又香又暖，跟街上買的截然不同。"}],[{"h":"今年年廿八，我一定要再回去。","t":"今年年廿八，我一定要再回去。"},{"h":"我想學的其實不只是那盤蘿蔔糕，還有外婆那雙不慌不忙的手。","t":"我想學的其實不只是那盤蘿蔔糕，還有外婆那雙不慌不忙的手。"}]],"words":[{"w":"手藝","d":"用雙手製作東西的技術。"},{"w":"家當","d":"家裏所有的物品和財產。"},{"w":"蒸籠","d":"用竹或木做成、用來蒸食物的器具。"},{"w":"刨","d":"用刀具把東西削成薄片或細絲。"},{"w":"歪歪斜斜","d":"不整齊、不端正的樣子。"},{"w":"不慌不忙","d":"從容鎮定，一點也不着急。"},{"w":"示範","d":"做給別人看，讓人跟着學習。"},{"w":"得意","d":"稱心如意，感到滿足自豪。"},{"w":"瀰漫","d":"煙霧或氣味充滿整個空間。"},{"w":"垂涎欲滴","d":"口水快要流下來，形容非常想吃。"},{"w":"糊狀","d":"像漿糊一樣又黏又稠的樣子。"},{"w":"心急吃不了熱豆腐","d":"俗語，比喻性急反而辦不成事，做事要有耐性。"},{"w":"漫長","d":"時間長得好像沒有盡頭。"},{"w":"撲面而來","d":"迎着臉衝過來。"},{"w":"熱氣騰騰","d":"熱氣不斷向上冒的樣子。"},{"w":"截然不同","d":"完全不一樣。"}],"poly":[{"c":"廿","j":"jaa6","e":"農曆年廿八","o":"","n":"「廿」＝二十，讀 jaa6，不逐字讀「二十」。"},{"c":"涎","j":"jin4","e":"垂涎欲滴 seoi4 jin4","o":"","n":"常誤讀成 sin4。"},{"c":"瀰","j":"nei4","e":"香味瀰漫 nei4 maan6","o":"","n":"常誤讀成 mei4。"},{"c":"斜","j":"ce4","e":"歪歪斜斜","o":"","n":"讀 ce4，不讀 ce3。"},{"c":"歪","j":"waai1","e":"歪歪斜斜","o":"me2（口語「歪咗」）","n":"朗讀用書面音 waai1。"},{"c":"長","j":"coeng4","e":"那一個小時特別漫長","o":"zoeng2（長大、校長）","n":""},{"c":"腸","j":"coeng2","e":"臘腸 laap6 coeng2","o":"coeng4（大腸、腸胃）","n":"食物名用口語變調 coeng2。"},{"c":"籠","j":"lung4","e":"一個蒸籠","o":"lung5（籠絡）","n":""},{"c":"刨","j":"paau4","e":"用刨子刨成細絲","o":"","n":""},{"c":"曆","j":"lik6","e":"農曆 nung4 lik6","o":"","n":""},{"c":"拌","j":"bun6","e":"拌成糊狀","o":"","n":""}]}]};
+
+const $ = id => document.getElementById(id);
+const state = {lesson:0, idx:-1, playing:false, sents:[], voices:[], voice:null,
+               rate:0.8, echo:false, timer:null};
+
+/* ---------- theme ---------- */
+$('theme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const dark = cur ? cur === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+});
+
+/* ---------- rail ---------- */
+const rail = $('rail');
+DATA.lessons.forEach((L, i) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.innerHTML = `<span class="n">${L.no}</span><span class="t">${L.title}</span>`
+              + `<span class="g">${L.genre}</span>`;
+  b.addEventListener('click', () => load(i));
+  li.appendChild(b); rail.appendChild(li);
+});
+
+/* ---------- render a lesson ---------- */
+function load(i){
+  stop();
+  state.lesson = i; state.idx = -1; state.sents = [];
+  const L = DATA.lessons[i];
+  [...rail.querySelectorAll('button')].forEach((b, k) =>
+    b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+
+  $('title').textContent = `${L.no}.　${L.title}`;
+  $('genre').textContent = L.genre;
+  $('chars').textContent = `約 ${L.chars} 字`;
+
+  const body = $('body'); body.replaceChildren();
+  L.paras.forEach(para => {
+    const p = document.createElement('p');
+    para.forEach(s => {
+      const sp = document.createElement('span');
+      sp.className = 'sn'; sp.innerHTML = s.h;
+      sp.dataset.i = state.sents.length;
+      sp.addEventListener('click', () => {
+        state.idx = +sp.dataset.i; highlight(state.idx); start();
+      });
+      state.sents.push({el: sp, text: s.t});
+      p.appendChild(sp);
+    });
+    body.appendChild(p);
+  });
+
+  const dl = $('gloss'); dl.replaceChildren();
+  L.words.forEach(w => {
+    const dt = document.createElement('dt'); dt.textContent = w.w;
+    const dd = document.createElement('dd'); dd.textContent = w.d;
+    dl.append(dt, dd);
+  });
+
+  const poly = $('poly'); poly.replaceChildren();
+  L.poly.forEach(p => {
+    const d = document.createElement('div'); d.className = 'pitem';
+    let html = `<div class="prow"><span class="pch">${p.c}</span>`
+             + `<span class="jp">${p.j}</span></div>`
+             + `<p class="pex">${p.e}</p>`;
+    if (p.o) html += `<p class="palt">另讀 <b>${p.o}</b></p>`;
+    if (p.n) html += `<p class="pnote${p.n.startsWith('★') ? ' warn' : ''}">${p.n}</p>`;
+    d.innerHTML = html; poly.appendChild(d);
+  });
+
+  updateCount();
+}
+
+/* ---------- speech ---------- */
+function isCanto(v){ return /^(yue|zh[-_]HK)/i.test(v.lang || ''); }
+
+function fillVoices(){
+  const all = speechSynthesis.getVoices() || [];
+  const canto = all.filter(isCanto);
+  const zh = all.filter(v => /^zh/i.test(v.lang || '') && !isCanto(v));
+  state.voices = canto.length ? canto : zh;
+
+  const sel = $('voice'); sel.replaceChildren();
+  state.voices.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = v.name + (isCanto(v) ? '（粵）' : '（普通話）');
+    sel.appendChild(o);
+  });
+  if (!state.voices.length){
+    const o = document.createElement('option');
+    o.textContent = '找不到中文語音'; sel.appendChild(o); sel.disabled = true;
+  }
+  state.voice = state.voices[0] || null;
+  showNotice(canto.length, all.length);
+}
+
+function showNotice(nCanto, nAll){
+  const box = $('notice');
+  if (nCanto) { box.replaceChildren(); return; }
+  const msg = nAll
+    ? '這部裝置暫時<b>沒有廣東話語音</b>，現用普通話語音代替。'
+    : '這個瀏覽器暫時<b>讀取不到語音</b>。建議用 Chrome、Edge 或 Safari 開啟本頁。';
+  box.innerHTML = `<div class="notice">${msg}
+    <details><summary>怎樣加入廣東話語音？</summary><ul>
+      <li><b>Mac</b>：系統設定 → 輔助功能 → 朗讀內容 → 系統聲音 → 管理聲音 → 中文（香港）→ 下載「Sinji」。</li>
+      <li><b>iPad／iPhone</b>：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 → 廣東話（香港）。</li>
+      <li><b>Windows 11</b>：設定 → 時間與語言 → 語言與地區 → 新增「中文（繁體，香港特別行政區）」→ 語言選項 → 安裝語音。</li>
+      <li><b>Android／Chromebook</b>：一般已內置 Google 粵語，如沒有可在「文字轉語音輸出」下載。</li>
+    </ul><p style="margin:8px 0 0;font-size:.78rem">加好之後，重新整理本頁即可。</p></details></div>`;
+}
+
+speechSynthesis.addEventListener('voiceschanged', fillVoices);
+fillVoices();
+setTimeout(fillVoices, 400);
+
+$('voice').addEventListener('change', e => {
+  state.voice = state.voices[+e.target.value] || null;
+  if (state.playing) { const i = state.idx; stop(); state.idx = i; start(); }
+});
+
+function speak(i){
+  const s = state.sents[i];
+  if (!s || !state.voice) return stop();
+  highlight(i);
+  const u = new SpeechSynthesisUtterance(s.text);
+  u.voice = state.voice;
+  u.lang = state.voice.lang;
+  u.rate = state.rate;
+  u.pitch = 1;
+  u.onend = () => {
+    if (!state.playing) return;
+    const gap = state.echo ? Math.max(900, s.text.length * 240 / state.rate) : 120;
+    state.timer = setTimeout(() => {
+      if (!state.playing) return;
+      if (i + 1 < state.sents.length) { state.idx = i + 1; speak(state.idx); }
+      else stop(true);
+    }, gap);
+  };
+  u.onerror = () => stop();
+  speechSynthesis.speak(u);
+}
+
+function start(){
+  if (!state.voice){
+    fillVoices();
+    if (!state.voice){ $('notice').scrollIntoView({block:'nearest'}); return; }
+  }
+  speechSynthesis.cancel();
+  clearTimeout(state.timer);
+  if (state.idx < 0) state.idx = 0;
+  state.playing = true; setPlayUI();
+  speak(state.idx);
+}
+
+function stop(finished){
+  state.playing = false;
+  clearTimeout(state.timer);
+  speechSynthesis.cancel();
+  setPlayUI();
+  if (finished) { highlight(-1); state.idx = -1; updateCount(); }
+}
+
+function setPlayUI(){
+  $('ico').innerHTML = state.playing
+    ? '<path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/>'
+    : '<path d="M3 1.8v12.4L14 8z"/>';
+  $('playLabel').textContent = state.playing ? '停止' : (state.idx > 0 ? '繼續朗讀' : '朗讀全篇');
+}
+
+function highlight(i){
+  state.sents.forEach((s, k) => s.el.dataset.on = (k === i ? '1' : '0'));
+  if (i >= 0){
+    const el = state.sents[i].el;
+    const r = el.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight - 40)
+      el.scrollIntoView({block:'center', behavior:
+        matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  updateCount();
+}
+
+function updateCount(){
+  const n = state.sents.length;
+  const cur = state.idx >= 0 ? state.idx + 1 : 0;
+  $('count').textContent = `第 ${cur || '—'} / ${n} 句`;
+  $('prog').style.width = n ? (cur / n * 100) + '%' : '0';
+  $('prev').disabled = state.idx <= 0;
+  $('next').disabled = state.idx >= n - 1;
+  setPlayUI();
+}
+
+/* ---------- controls ---------- */
+$('play').addEventListener('click', () => state.playing ? stop() : start());
+$('prev').addEventListener('click', () => jump(-1));
+$('next').addEventListener('click', () => jump(1));
+function jump(d){
+  const n = state.sents.length;
+  let i = Math.min(Math.max((state.idx < 0 ? 0 : state.idx) + d, 0), n - 1);
+  state.idx = i;
+  if (state.playing) start(); else { highlight(i); }
+}
+
+$('rate').addEventListener('input', e => {
+  state.rate = +e.target.value;
+  $('rateVal').textContent = state.rate.toFixed(2);
+  if (state.playing) { const i = state.idx; stop(); state.idx = i; start(); }
+});
+
+$('echo').addEventListener('change', e => {
+  state.echo = e.target.checked;
+  $('echoWrap').dataset.on = state.echo ? '1' : '0';
+});
+
+const SIZES = [['1.2rem','2.05'], ['1.45rem','2.15'], ['1.8rem','2.25']];
+document.querySelectorAll('.sizes button').forEach(b => {
+  b.addEventListener('click', () => {
+    const s = SIZES[+b.dataset.size];
+    document.documentElement.style.setProperty('--read', s[0]);
+    document.documentElement.style.setProperty('--lh', s[1]);
+    document.querySelectorAll('.sizes button').forEach(x =>
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  });
+});
+
+addEventListener('keydown', e => {
+  if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) return;
+  if (e.code === 'Space'){ e.preventDefault(); state.playing ? stop() : start(); }
+  else if (e.code === 'ArrowLeft'){ e.preventDefault(); jump(-1); }
+  else if (e.code === 'ArrowRight'){ e.preventDefault(); jump(1); }
+});
+
+addEventListener('beforeunload', () => speechSynthesis.cancel());
+
+load(0);
+</script>
+
+</body>
+</html>
